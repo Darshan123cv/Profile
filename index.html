@@ -1,0 +1,848 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Darshan N Khilare | Civil Engineering Portfolio</title>
+
+<style>
+:root {
+    --blue: #1769aa;
+    --navy: #102b46;
+    --sky: #eaf5ff;
+    --white: #ffffff;
+    --text: #586b7e;
+    --gold: #e9ad42;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--navy);
+    background: white;
+    line-height: 1.7;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #102b4612;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 21px;
+}
+
+.nav-links a {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+section {
+    padding: 85px 9%;
+    scroll-margin-top: 65px;
+}
+
+.hero {
+    min-height: 87vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(120deg, #e8f4ff, #ffffff);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    display: inline-block;
+    background: #d7ebff;
+    color: var(--blue);
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.2;
+    margin: 20px 0 10px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+    color: #46627c;
+}
+
+.hero p {
+    color: var(--text);
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 7px;
+    margin: 5px;
+    transition: .3s;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: var(--navy);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--blue);
+    color: var(--blue);
+}
+
+.btn-outline:hover {
+    color: white;
+}
+
+.hero-art {
+    width: 330px;
+    height: 330px;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 15px 40px #1769aa20;
+    font-size: 125px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-art::after {
+    content: "CIVIL ENGINEERING";
+    position: absolute;
+    bottom: 22px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--blue);
+    letter-spacing: 3px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    margin-bottom: 7px;
+}
+
+.section-title h2 span {
+    color: var(--blue);
+}
+
+.section-title p {
+    color: var(--text);
+}
+
+.about-text {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 23px;
+    margin-top: 30px;
+}
+
+.card {
+    padding: 27px;
+    background: white;
+    border: 1px solid #e4edf7;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px #1769aa18;
+}
+
+.card h3 {
+    color: var(--blue);
+    margin: 8px 0;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--text);
+}
+
+.icon {
+    font-size: 36px;
+}
+
+.light {
+    background: var(--sky);
+}
+
+.education-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.education-box h3 {
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.subject {
+    text-align: center;
+    padding: 27px;
+    border-radius: 14px;
+    background: white;
+    border: 1px solid #e2edf8;
+    transition: .3s;
+}
+
+.subject:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #1769aa18;
+}
+
+.subject .icon {
+    font-size: 40px;
+}
+
+.subject h3 {
+    color: var(--blue);
+    margin: 10px 0;
+}
+
+.subject p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.project-card {
+    padding: 27px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #e1ebf5;
+}
+
+.project-card h3 {
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 15px;
+    background: #e5f3ff;
+    color: var(--blue);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.contact {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+}
+
+.contact .section-title h2 {
+    color: white;
+}
+
+.contact .section-title p {
+    color: #c5d7e8;
+}
+
+.contact p {
+    margin: 12px 0;
+}
+
+.contact a {
+    color: #8ecaff;
+    text-decoration: none;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    background: #091d31;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 950px) {
+    .nav-links {
+        gap: 11px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+}
+
+@media(max-width: 720px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        padding: 20px 7%;
+        background: white;
+        flex-direction: column;
+        box-shadow: 0 10px 20px #00000012;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 50px;
+    }
+
+    .hero-art {
+        width: 230px;
+        height: 230px;
+        font-size: 90px;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">Darshan.</div>
+
+    <button class="menu-btn" id="menuBtn"
+    aria-label="Open navigation menu">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#subjects">Subjects</a></li>
+        <li><a href="#civil">Civil Interests</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">WELCOME TO MY PERSONAL PORTFOLIO</div>
+
+        <h1>Hello, I'm <span>Darshan N Khilare</span></h1>
+
+        <h3>First Year Civil Engineering Student</h3>
+
+        <p>
+            I am a motivated Civil Engineering student interested
+            in Mathematics, Computer Aided Engineering Drawing
+            and the world of construction and infrastructure.
+            I enjoy learning new things, participating in
+            community activities and developing my skills.
+        </p>
+
+        <a href="#about" class="btn">Discover More</a>
+
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+
+    </div>
+
+    <div class="hero-art">
+        🏗️
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="section-title">
+        <h2>About <span>Me</span></h2>
+        <p>Know more about me</p>
+    </div>
+
+    <div class="about-text">
+        <p>
+            My name is Darshan N Khilare. I am currently studying
+            in the first year of Civil Engineering. I have an
+            interest in Mathematics and Computer Aided Engineering
+            Drawing (CAED). I am curious about how buildings,
+            bridges, roads and other structures are planned and
+            constructed. I believe in hard work, teamwork,
+            discipline and continuous learning. Along with
+            academics, I enjoy sports and helping people in
+            my community.
+        </p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">👤</div>
+            <h3>Personal Information</h3>
+            <p><b>Name:</b> Darshan N Khilare</p>
+            <p><b>Date of Birth:</b> 10 June 2008</p>
+            <p><b>Branch:</b> Civil Engineering</p>
+            <p><b>Year:</b> First Year</p>
+            <p><b>Semester:</b> First Semester</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎯</div>
+            <h3>My Career Goal</h3>
+            <p>
+                To become a knowledgeable Civil Engineer
+                and contribute to designing and developing
+                safe, sustainable and useful infrastructure
+                for society.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌟</div>
+            <h3>My Strengths</h3>
+            <p>
+                Teamwork, willingness to learn, helping others,
+                dedication, discipline and interest in
+                practical learning.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+<section class="light" id="education">
+
+    <div class="section-title">
+        <h2>My <span>Education</span></h2>
+        <p>My academic background</p>
+    </div>
+
+    <div class="education-box">
+
+        <div class="icon">🎓</div>
+
+        <h3>First Year Engineering</h3>
+
+        <p><b>Course:</b> Engineering</p>
+
+        <p><b>Department:</b> Civil Engineering</p>
+
+        <p><b>Year:</b> First Year</p>
+
+        <p><b>Semester:</b> First Semester</p>
+
+        <p><b>College:</b> Add your college name</p>
+
+        <br>
+
+        <h3>School Education</h3>
+
+        <p>Add your school name and academic details here.</p>
+
+    </div>
+
+</section>
+
+<!-- FAVOURITE SUBJECTS -->
+<section id="subjects">
+
+    <div class="section-title">
+        <h2>My Favourite <span>Subjects</span></h2>
+        <p>Subjects that make learning interesting</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="subject">
+            <div class="icon">📐</div>
+            <h3>Mathematics</h3>
+            <p>
+                Mathematics develops logical thinking and
+                problem-solving abilities. It is important
+                in engineering calculations, measurements,
+                structural analysis and design.
+            </p>
+        </div>
+
+        <div class="subject">
+            <div class="icon">📏</div>
+            <h3>CAED</h3>
+            <p>
+                Computer Aided Engineering Drawing helps
+                students understand technical drawings,
+                dimensions, geometric shapes and the
+                representation of engineering structures.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CIVIL ENGINEERING INTERESTS -->
+<section class="light" id="civil">
+
+    <div class="section-title">
+        <h2>My Civil Engineering <span>Interests</span></h2>
+        <p>Areas I am interested in exploring</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🏢</div>
+            <h3>Building Construction</h3>
+            <p>
+                Learning about building planning, construction
+                processes and the different stages involved
+                in constructing buildings.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌉</div>
+            <h3>Structural Engineering</h3>
+            <p>
+                Exploring how buildings, bridges and other
+                structures are designed to remain strong,
+                stable and safe.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧱</div>
+            <h3>Building Materials</h3>
+            <p>
+                Learning about materials such as cement,
+                concrete, steel, bricks and their uses
+                in construction.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📍</div>
+            <h3>Surveying</h3>
+            <p>
+                Exploring land measurement, mapping,
+                site planning and techniques used
+                in civil engineering projects.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌱</div>
+            <h3>Sustainable Construction</h3>
+            <p>
+                Understanding eco-friendly materials,
+                efficient resource use and sustainable
+                infrastructure development.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Engineering Design</h3>
+            <p>
+                Interested in using engineering drawing
+                and computer-aided design tools to
+                represent structures.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SOCIAL ACTIVITIES -->
+<section id="activities">
+
+    <div class="section-title">
+        <h2>Social <span>Activities</span></h2>
+        <p>Helping people and contributing to society</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🤝</div>
+            <h3>Helping Others</h3>
+            <p>
+                I like helping people whenever possible.
+                I believe that small acts of kindness
+                can make a positive difference in someone's life.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌍</div>
+            <h3>Community Activities</h3>
+            <p>
+                I am interested in community participation,
+                supporting local activities and contributing
+                towards the betterment of society.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💚</div>
+            <h3>Social Responsibility</h3>
+            <p>
+                I believe in maintaining a clean environment,
+                respecting others and encouraging
+                positive activities in society.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">👥</div>
+            <h3>Teamwork</h3>
+            <p>
+                I enjoy working with others, sharing ideas
+                and cooperating to achieve common goals.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HOBBIES -->
+<section class="light" id="hobbies">
+
+    <div class="section-title">
+        <h2>My <span>Hobbies</span></h2>
+        <p>Activities I enjoy in my free time</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🤼</div>
+            <h3>Playing Kabaddi</h3>
+            <p>
+                Kabaddi is one of my favourite sports.
+                It develops physical strength, agility,
+                teamwork, confidence and quick decision-making.
+                I enjoy playing and improving my performance.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏊</div>
+            <h3>Swimming</h3>
+            <p>
+                Swimming is an enjoyable activity that helps
+                improve physical fitness, stamina and
+                concentration. I like spending my free time
+                swimming and staying active.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <h2>Contact <span>Me</span></h2>
+        <p>Feel free to connect with me!</p>
+    </div>
+
+    <div class="contact-info">
+
+        <p>👤 Darshan N Khilare</p>
+
+        <p>🎓 First Year Civil Engineering</p>
+
+        <p>
+            📧 Email:
+            <a href="mailto:khilaredarshan10@gmail.com">
+                khilaredarshan10@gmail.com
+            </a>
+        </p>
+
+    </div>
+
+    <a href="mailto:khilaredarshan10@gmail.com" class="btn">
+        Send Me an Email
+    </a>
+
+    <br><br>
+
+    <a href="#home" class="btn btn-outline">
+        Back to Top ↑
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>© 2026 Darshan N Khilare. All Rights Reserved.</p>
+
+    <p>Personal Portfolio | Civil Engineering Student</p>
+
+    <p>Designed using HTML, CSS and JavaScript</p>
+
+</footer>
+
+<script>
+
+// Mobile navigation
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+    navLinks.classList.toggle("active");
+});
+
+// Close menu when clicking a link
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+    });
+});
+
+// Scroll animation
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+
+    });
+
+}, { threshold: 0.12 });
+
+document.querySelectorAll(
+    ".card, .subject, .education-box, .about-text"
+).forEach(element => {
+
+    element.classList.add("reveal");
+    observer.observe(element);
+
+});
+
+</script>
+
+</body>
+</html>
